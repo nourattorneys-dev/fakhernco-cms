@@ -28,24 +28,24 @@
     "verify:email": "node scripts/verify-email.mjs"
   },
   "dependencies": {
-    "@strapi/database": "5.51.1",
-    "@strapi/plugin-cloud": "5.51.1",
-    "@strapi/plugin-users-permissions": "5.51.1",
-    "@strapi/strapi": "5.51.1",
+    "@strapi/database": "5.64.0",
+    "@strapi/plugin-cloud": "5.64.0",
+    "@strapi/plugin-users-permissions": "5.64.0",
+    "@strapi/provider-email-nodemailer": "5.64.0",
+    "@strapi/strapi": "5.64.0",
     "better-sqlite3": "12.8.0",
+    "mysql2": "^3.23.2",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",
-    "styled-components": "^6.0.0",
-    "@strapi/provider-email-nodemailer": "^5.51.1",
-    "mysql2": "^3.23.2"
+    "styled-components": "^6.0.0"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "typescript": "^5",
-    "node-html-parser": "^7.0.1"
+    "node-html-parser": "^7.0.1",
+    "typescript": "^5"
   },
   "engines": {
     "node": ">=20.0.0 <=26.x.x",

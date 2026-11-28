@@ -142,5 +142,125 @@
     "destination": "/rss.xml",
     "status": 301,
     "reason": "Comment feed."
+  },
+  {
+    "source": "/category/achievements",
+    "destination": "/legal-insights/achievements",
+    "status": 301,
+    "reason": "Achievements category archive, added on WordPress 2026-11-12."
+  },
+  {
+    "source": "/ar/category/company-formation-corporate-services",
+    "destination": "/ar/legal-insights/company-formation-corporate-services",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/contracts-real-estate",
+    "destination": "/ar/legal-insights/contracts-real-estate",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/corporate-compliance-contracts",
+    "destination": "/ar/legal-insights/corporate-compliance-contracts",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/emerging-areas-private-notary-integration",
+    "destination": "/ar/legal-insights/emerging-areas-private-notary-integration",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/ip-emerging-legal-areas",
+    "destination": "/ar/legal-insights/ip-emerging-legal-areas",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/litigation-dispute-resolution",
+    "destination": "/ar/legal-insights/litigation-dispute-resolution",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/skp-business-federation-integration",
+    "destination": "/ar/legal-insights/skp-business-federation-integration",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/achievements",
+    "destination": "/ar/legal-insights/achievements",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/legal-articles",
+    "destination": "/ar/legal-insights",
+    "status": 301,
+    "reason": "Arabic counterpart of /legal-articles."
+  },
+  {
+    "source": "/author/admin_user",
+    "destination": "/meet-your-advocates",
+    "status": 301,
+    "reason": "WordPress author archive of the account shown as Mohamed Fekry; no author pages on the new site."
+  },
+  {
+    "source": "/ar/author/admin_user",
+    "destination": "/ar/meet-your-advocates",
+    "status": 301,
+    "reason": "Arabic counterpart of /author/admin_user."
+  },
+  {
+    "source": "/ar/author/fakher",
+    "destination": "/ar/about-us",
+    "status": 301,
+    "reason": "Arabic counterpart of /author/fakher."
+  },
+  {
+    "source": "/ar/criminal-cases-representation",
+    "destination": "/ar/criminal-cases",
+    "status": 301,
+    "reason": "Arabic counterpart of /criminal-cases-representation."
+  },
+  {
+    "source": "/ar/lawyer-attestation-2",
+    "destination": "/ar/lawyer-attestation",
+    "status": 301,
+    "reason": "Arabic counterpart of /lawyer-attestation-2."
+  },
+  {
+    "source": "/ar/litigation",
+    "destination": "/ar/litigation-dispute-resolution",
+    "status": 301,
+    "reason": "Arabic counterpart of /litigation."
+  },
+  {
+    "source": "/ar/private-notary-services",
+    "destination": "/ar/private-notary-attestation-services",
+    "status": 301,
+    "reason": "Arabic counterpart of /private-notary-services."
+  },
+  {
+    "source": "/ar/wills_for_non_muslims",
+    "destination": "/ar/wills-and-estate-planning",
+    "status": 301,
+    "reason": "Arabic counterpart of /wills_for_non_muslims."
+  },
+  {
+    "source": "/ar/drafting-and-reviewing-contracts",
+    "destination": "/ar/contracts-legal-document-drafting",
+    "status": 301,
+    "reason": "Arabic counterpart of /drafting-and-reviewing-contracts."
+  },
+  {
+    "source": "/ar/true-copies-for-documents",
+    "destination": "/ar/certified-true-copy-services",
+    "status": 301,
+    "reason": "Arabic counterpart of /true-copies-for-documents."
   }
 ]

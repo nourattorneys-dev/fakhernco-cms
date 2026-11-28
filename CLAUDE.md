@@ -57,3 +57,26 @@ Content editing needs **no deploy** — it happens in the admin panel. Deploys
 are only for code, which changes rarely.
 
 Full reasoning and history: `DEPLOYMENT.md`.
+
+## Syncing from WordPress (Nov 2026)
+
+WordPress was live again from mid-September to late November 2026, and it is the
+source of truth for the Legal Insights and their Arabic in that period.
+
+- **`node migration/scripts/sync-from-wp.mjs`**:
+  - `fetch` (one request at a time; the WordPress host has 1 CPU), then
+    `extract`, then `apply [--dry]` with Strapi STOPPED.
+  - Covers posts and categories, in English and Arabic (TranslatePress), plus
+    title cards from `migration/data/wp-sync/cards`.
+  - It upserts by slug and is safe to re-run. Re-run it just before launch.
+- **`… sync-from-wp.mjs gaps [--dry]`:** Arabic for documents that have only
+  English here but that WordPress serves in Arabic. It fills gaps only and never
+  overwrites existing Arabic.
+- **`node scripts/seed-team.mjs`:** the 5 consultants on /meet-your-advocates,
+  with photos from `../Lawyers_profile_photos`.
+- **`node scripts/restore-from-snapshot.mjs --locales de`:** restores
+  localisations from the 2026-09-12 API snapshot.
+  The September rename scripts dropped tables, cards, buttons and galleries from
+  entries they rewrote, so the snapshot (and probably production) lacks them.
+  Posts get them back from WordPress. Pages need comparing with the Aug
+  `.tmp/data.db`.
