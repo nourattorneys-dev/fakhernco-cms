@@ -84,7 +84,8 @@
     },
     "aboutLinks": {
       "type": "json",
-      "description": "Secondary nav under About Us: [{title, slug}]. Seeded from the legacy mega-menu."
+      "pluginOptions": { "i18n": { "localized": true } },
+      "description": "Secondary nav under About Us: [{title, slug}], one list per locale. Seeded from the legacy mega-menu."
     }
   }
 }

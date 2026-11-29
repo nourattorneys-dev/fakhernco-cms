@@ -109,6 +109,9 @@ Then, with Strapi stopped and `DATABASE_CLIENT=mysql DATABASE_NAME=…` set, run
 5. `repair-dropped-blocks.mjs --apply`
 6. `attach-legacy-images.mjs --apply`
 7. `site-images.mjs`
+8. `fix-nav-labels.mjs`: the About Us menu labels per locale (aboutLinks was
+   not localised, so German overwrote English and Arabic on 2026-08-21), the
+   Arabic site name, and the "Why Choose Fakher & Co" title.
 
 The result is `.tmp/prod/fakhernco_cms-ready-2026-11-29-images.sql`, and every
 file it references is in `.tmp/prod/uploads-ready-2026-11-29.tgz`. Both are
