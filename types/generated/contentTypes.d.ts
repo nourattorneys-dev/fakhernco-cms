@@ -726,6 +726,12 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
         };
       }>;
     heroImage: Schema.Attribute.Media<'images'>;
+    heroSlides: Schema.Attribute.Media<'images', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     heroText: Schema.Attribute.Text &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1186,6 +1192,12 @@ export interface ApiPracticeAreaPracticeArea
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
+        };
+      }>;
+    heroImage: Schema.Attribute.Media<'images'> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
         };
       }>;
     lead: Schema.Attribute.Text &
