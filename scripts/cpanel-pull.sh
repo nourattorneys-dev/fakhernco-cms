@@ -53,6 +53,12 @@ PATH="$PATH:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin"
 for nodedir in /opt/alt/alt-nodejs*/root/usr/bin; do
   [ -d "$nodedir" ] && PATH="$PATH:$nodedir"
 done
+# ...but FIRST the app's own Node 22: its CloudLinux virtualenv, then the
+# system Node 22. The glob above runs oldest-first, so on its own it put an
+# ancient npm (6) at the front of PATH, which cannot read lockfile v3 and
+# failed with "Cannot read property '@strapi/database' of undefined" (2026-11-29).
+[ -d /opt/alt/alt-nodejs22/root/usr/bin ] && PATH="/opt/alt/alt-nodejs22/root/usr/bin:$PATH"
+[ -d "$HOME/nodevenv/cms/22/bin" ] && PATH="$HOME/nodevenv/cms/22/bin:$PATH"
 export PATH
 
 REPO_URL="https://github.com/nourattorneys-dev/fakhernco-cms.git"
@@ -125,7 +131,7 @@ if [ "$NEW_SHA" = "$OLD_SHA" ]; then
   exit 0
 fi
 
-log "deploying $OLD_SHA -> $NEW_SHA"
+log "deploying $OLD_SHA -> $NEW_SHA (node $(node -v 2>/dev/null || echo none), npm $(npm -v 2>/dev/null || echo none))"
 
 # ------------------------------------------------------------- dependencies
 #
