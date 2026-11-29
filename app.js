@@ -31,11 +31,56 @@
 
 process.env.NODE_ENV = process.env.NODE_ENV || 'production';
 
+const crypto = require('crypto');
+const fs = require('fs');
 const path = require('path');
 const { createStrapi } = require('@strapi/strapi');
 
+/**
+ * The app's own secrets, generated ON the server the first time it boots and
+ * kept in .secrets.json (mode 600, one level above the web root). Nobody has
+ * to invent, paste or see them.
+ *
+ * They override whatever .env says. The .env on this box was publicly
+ * downloadable until 2026-10-12, so every value that was in it is burnt: the
+ * keys here replace them, which signs everyone out of the admin once and
+ * invalidates every old API token, as rotating should. Delete .secrets.json
+ * and restart to rotate again.
+ *
+ * The database and SMTP passwords are not generated here: they belong to
+ * accounts outside the app, so they are changed there and set in .env by hand.
+ */
+function loadSecrets() {
+  const file = path.resolve(process.cwd(), '.secrets.json');
+  let secrets = {};
+  try {
+    secrets = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    // First boot, or an unreadable file: generate below.
+  }
+  const random = () => crypto.randomBytes(32).toString('base64');
+  const wanted = {
+    APP_KEYS: () => [random(), random(), random(), random()].join(','),
+    API_TOKEN_SALT: random,
+    ADMIN_JWT_SECRET: random,
+    TRANSFER_TOKEN_SALT: random,
+    JWT_SECRET: random,
+    ENCRYPTION_KEY: random,
+  };
+  let changed = false;
+  for (const [key, make] of Object.entries(wanted)) {
+    if (!secrets[key]) {
+      secrets[key] = make();
+      changed = true;
+    }
+  }
+  if (changed) fs.writeFileSync(file, JSON.stringify(secrets, null, 2), { mode: 0o600 });
+  for (const [key, value] of Object.entries(secrets)) process.env[key] = value;
+}
+
 (async () => {
   try {
+    loadSecrets();
     const app = await createStrapi({
       appDir: process.cwd(),
       distDir: path.resolve(process.cwd(), 'dist'),

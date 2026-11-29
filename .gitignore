@@ -56,3 +56,6 @@ migration/data/*
 # OS / editor
 .DS_Store
 *.log
+
+# Generated on the server by app.js (the app's own keys). Never commit.
+.secrets.json
