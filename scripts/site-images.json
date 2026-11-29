@@ -552,6 +552,30 @@
         "ar": "كرة أرضية قديمة على مكتب",
         "de": "Alter Globus auf einem Schreibtisch"
       }
+    },
+    {
+      "key": "HP_PALM",
+      "file": "abu-dhabi-skyline-palm-park.jpg",
+      "unsplash": "Pw4qJtaIWVc",
+      "photo": "photo-1762687508992-effc04be64b8",
+      "by": "Jean Carlo Emer",
+      "alt": {
+        "en": "Abu Dhabi skyline beyond a park lake lined with palm trees",
+        "ar": "أفق أبوظبي خلف بحيرة في حديقة تحيط بها أشجار النخيل",
+        "de": "Die Skyline von Abu Dhabi hinter einem Parksee mit Palmen"
+      }
+    },
+    {
+      "key": "HP_DUSK",
+      "file": "dubai-burj-khalifa-dusk.jpg",
+      "unsplash": "Fr6zexbmjmc",
+      "photo": "photo-1512453979798-5ea266f8880c",
+      "by": "David Rodrigo",
+      "alt": {
+        "en": "Burj Khalifa and Sheikh Zayed Road in Dubai at dusk",
+        "ar": "برج خليفة وشارع الشيخ زايد في دبي عند الغروب",
+        "de": "Burj Khalifa und die Sheikh Zayed Road in Dubai in der Abenddämmerung"
+      }
     }
   ],
   "rename": [
@@ -734,11 +758,11 @@
   "_changes": "2026-11-29: the user asked for no red shemagh. D replaced by the licensed Dubai team photo (BT, white ghutra); C (red shemagh) replaced by LC2.",
   "homepageHero": {
     "slides": [
-      "HD",
-      "HC",
+      "HP_PALM",
+      "HP_DUSK",
       "HA"
     ],
-    "_why": "Chosen by the user on 2026-11-29 (options D, C, A), in that order. heroImage is set to the first slide as the single-image fallback."
+    "_why": "Chosen by the user on 2026-11-29: the Abu Dhabi palm park and Dubai at dusk replaced the sunset and Dubai-at-night slides; the Abu Dhabi Corniche at night stays third. heroImage is set to the first slide as the single-image fallback."
   },
   "practiceAreaHeroes": {
     "litigation-dispute-resolution": "LIT_H",
