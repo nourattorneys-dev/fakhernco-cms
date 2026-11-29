@@ -70,6 +70,14 @@ const REFETCH = args.includes('--refetch');
 const clean = (s) => (s ?? '').replace(/\s+/g, ' ').trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Share of LETTERS that are Arabic (diacritics and punctuation excluded). */
+/**
+ * Pages whose Arabic is complete but which are dense with Latin proper nouns,
+ * so the 0.9 bar misreads them as half-translated. our-federation-partners
+ * lists ten partner companies by their English trading names (Smart Stack
+ * Accounting, SKP Consultancy, Orca App…) and sits at 89% Arabic letters.
+ */
+const MIN_SHARE = { 'our-federation-partners': 0.85 };
+
 const arabicShare = (s) => {
   const letters = s.match(/\p{L}/gu) ?? [];
   return letters.length ? letters.filter((c) => /[؀-ۿ]/.test(c)).length / letters.length : 0;
@@ -510,7 +518,7 @@ async function gapsAll() {
         .join(' ')
         .replace(/<[^>]+>/g, '');
       const share = arabicShare(text);
-      if (share < 0.9 || blocks.length < 3) {
+      if (share < (MIN_SHARE[slug] ?? 0.9) || blocks.length < 3) {
         skipped.push(`${slug}: only ${(share * 100).toFixed(0)}% Arabic in ${blocks.length} blocks`);
         continue;
       }

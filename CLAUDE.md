@@ -75,8 +75,28 @@ source of truth for the Legal Insights and their Arabic in that period.
 - **`node scripts/seed-team.mjs`:** the 5 consultants on /meet-your-advocates,
   with photos from `../Lawyers_profile_photos`.
 - **`node scripts/restore-from-snapshot.mjs --locales de`:** restores
-  localisations from the 2026-09-12 API snapshot.
-  The September rename scripts dropped tables, cards, buttons and galleries from
-  entries they rewrote, so the snapshot (and probably production) lacks them.
-  Posts get them back from WordPress. Pages need comparing with the Aug
-  `.tmp/data.db`.
+  localisations from the 2026-09-12 API snapshot. Only for a database without
+  German; the production database has it.
+- **`scripts/repair-dropped-blocks.mjs [--apply]`:** puts back the page blocks
+  the September rename scripts dropped (the About Us gallery, two buttons),
+  copied from the August `.tmp/data.db`. It says which it skips on purpose.
+- **`scripts/attach-legacy-images.mjs [--apply]`:** attaches the media-library
+  file to every image block that only had a WordPress URL. Exact filename only.
+
+Both of the last two are MySQL-only, dry by default, and safe to re-run.
+
+**Preparing the production database (done once on 2026-11-29, repeatable):**
+cPanel → Backup → download `fakhernco_cms` → load it into local MySQL 8.4 →
+copy `../fakhernco-live-backup-2026-09-12/media/*` into `public/uploads/`.
+Then, with Strapi stopped and `DATABASE_CLIENT=mysql DATABASE_NAME=…` set, run:
+
+1. `sync-from-wp.mjs apply`
+2. `sync-from-wp.mjs gaps`
+3. `seed-team.mjs`
+4. `migration/scripts/import-landing.mjs`
+5. `repair-dropped-blocks.mjs --apply`
+6. `attach-legacy-images.mjs --apply`
+
+The result is in `.tmp/prod/fakhernco_cms-ready-2026-11-29.sql` (gitignored).
+The uploads it needs are the files in `public/uploads/` that its `files` table
+names.
