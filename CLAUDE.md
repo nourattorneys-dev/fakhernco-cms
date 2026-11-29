@@ -7,9 +7,16 @@ is the separate repo `../fakhernco-web`, on Vercel.
 ## Deploying
 
 Push to `main`. GitHub Actions builds the admin panel and force-pushes an
-orphan `deploy` branch; a **cPanel cron job** on the server pulls it within
-5 minutes (`scripts/cpanel-pull.sh`), syncs into `~/cms` with tar, touches
-`tmp/restart.txt`, and polls `/_health` until 204. Nothing manual, no secrets.
+orphan `deploy` branch. Then trigger the server: cPanel → Git Version Control →
+`fakhernco-cms` → Pull, then Deploy HEAD Commit (or UAPI `VersionControl::update`
+with `branch=main`, then `VersionControlDeployment::create`). That runs
+`.cpanel.yml` → `scripts/cpanel-pull.sh`, which syncs into `~/cms` with tar,
+touches `tmp/restart.txt` and polls `/_health` until 204. Log: `~/cms-deploy.log`.
+The old 30-minute cron job no longer exists (found 2026-11-29).
+
+The web root of `cms.fakhernco.com` is `~/cms/public` (since 2026-11-29). The
+project itself, `.env` included, is outside it. The app's own keys are generated
+on the server into `~/cms/.secrets.json` by `app.js`.
 
 ```bash
 curl -s https://cms.fakhernco.com/_deployed   # commit + boot time of the RUNNING process

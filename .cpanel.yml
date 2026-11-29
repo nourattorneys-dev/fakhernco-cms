@@ -1,0 +1,11 @@
+---
+# cPanel → Git Version Control runs this when a deployment is triggered
+# (UAPI VersionControlDeployment::create, or "Deploy HEAD Commit" in the panel).
+#
+# It replaces the 30-minute cron job, which no longer exists on the account.
+# Same script, same behaviour: pull the CI-built `deploy` branch, install
+# production deps if the lockfile moved, swap dist/ in, restart Passenger and
+# wait for /_health. Its output goes to ~/cms-deploy.log.
+deployment:
+  tasks:
+    - /bin/bash $HOME/repositories/fakhernco-cms/scripts/cpanel-pull.sh >> $HOME/cms-deploy.log 2>&1
