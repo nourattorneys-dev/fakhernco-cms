@@ -96,6 +96,11 @@ Both of the last two are MySQL-only, dry by default, and safe to re-run.
     `images.unsplash.com/<photo>?w=2400&q=82&fm=jpg`.
   - The firm wants no red shemagh in photos. Use a white ghutra or no
     headdress.
+  - Round 2 (2026-11-29) added the practice area `heroImage` (header photo,
+    also shown on the area's service pages), photos inserted between sections
+    (`insertImages`, by heading position, identical across locales), and
+    `homepageSectionOrder`. The homepage gives photos to its longest text
+    sections in page order, so that ORDER decides which photo lands where.
 
 **Preparing the production database (done once on 2026-11-29, repeatable):**
 cPanel → Backup → download `fakhernco_cms` → load it into local MySQL 8.4 →

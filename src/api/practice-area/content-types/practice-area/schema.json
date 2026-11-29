@@ -52,6 +52,19 @@
       },
       "maxLength": 500
     },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "description": "Header photo. Shown beside the title on this practice area's page and on every service page under it."
+    },
     "order": {
       "type": "integer",
       "pluginOptions": {

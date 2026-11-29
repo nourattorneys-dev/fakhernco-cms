@@ -207,6 +207,68 @@ async function main() {
         log(`hero    homepage slides [${M.homepageHero.slides}]`);
       }
 
+      // ---- 3c. practice area header photos ----------------------------------
+      // Not localised; written on every locale's draft and published row.
+      for (const [slug, key] of Object.entries(M.practiceAreaHeroes ?? {})) {
+        if (slug.startsWith('_')) continue;
+        const fileId = fileFor(key).id;
+        for (const row of await trx('practice_areas').where({ slug }).select('id')) {
+          if (DRY) continue;
+          const rel = { related_type: 'api::practice-area.practice-area', related_id: row.id, field: 'heroImage' };
+          await trx('files_related_mph').where(rel).del();
+          await trx('files_related_mph').insert({ ...rel, file_id: fileId, order: 1 });
+        }
+        log(`header  ${slug} [${key}]`);
+      }
+
+      // ---- 3d. photos inserted between sections ------------------------------
+      // Before the n-th heading (0-based), in every locale; the structures are
+      // identical across locales. Skipped where the photo is already there.
+      for (const ins of M.insertImages ?? []) {
+        const f = fileFor(ins.key);
+        const cmpsTable = `${ins.table}_cmps`;
+        const rows = await trx(ins.table).where({ slug: ins.slug }).whereIn('locale', LOCALES).select('id', 'locale');
+        let added = 0;
+        for (const row of rows) {
+          const cmps = await trx(cmpsTable).where({ entity_id: row.id, field: 'blocks' }).orderBy('order');
+          const imageIds = cmps.filter((c) => c.component_type === 'blocks.image').map((c) => c.cmp_id);
+          if (imageIds.length && f.id) {
+            const there = await trx('files_related_mph')
+              .where({ related_type: 'blocks.image', field: 'file', file_id: f.id })
+              .whereIn('related_id', imageIds)
+              .first('id');
+            if (there) continue;
+          }
+          const headings = cmps.filter((c) => c.component_type === 'blocks.heading');
+          const target = headings[ins.beforeHeading];
+          if (!target) throw new Error(`${ins.table}/${ins.slug}/${row.locale}: no heading #${ins.beforeHeading}`);
+          const k = cmps.indexOf(target);
+          const ord = k > 0 ? (Number(cmps[k - 1].order) + Number(target.order)) / 2 : Number(target.order) - 1;
+          if (DRY) { added += 1; continue; }
+          const [imageId] = await trx('components_blocks_images').insert({ alt: f.alt[row.locale], legacy_src: null });
+          await trx(cmpsTable).insert({ entity_id: row.id, cmp_id: imageId, component_type: 'blocks.image', field: 'blocks', order: ord });
+          await trx('files_related_mph').insert({ file_id: f.id, related_id: imageId, related_type: 'blocks.image', field: 'file', order: 1 });
+          added += 1;
+        }
+        log(`insert  ${ins.table}/${ins.slug} before heading #${ins.beforeHeading + 1} [${ins.key}] on ${added} row(s)`);
+      }
+
+      // ---- 3e. homepage section photos, in order ---------------------------
+      // The homepage gives its photos to its longest text sections in page
+      // order, so the ORDER here decides which photo lands on which section.
+      if (M.homepageSectionOrder?.order?.length) {
+        const ids = M.homepageSectionOrder.order.map((key) => fileFor(key).id);
+        for (const home of await trx('homepages').select('id')) {
+          if (DRY) continue;
+          const rel = { related_type: 'api::homepage.homepage', related_id: home.id, field: 'sectionImages' };
+          await trx('files_related_mph').where(rel).del();
+          for (const [i, fileId] of ids.entries()) {
+            await trx('files_related_mph').insert({ ...rel, file_id: fileId, order: i + 1 });
+          }
+        }
+        log(`home    section photos [${M.homepageSectionOrder.order}]`);
+      }
+
       // ---- 4. removals ------------------------------------------------------
       for (const r of M.removeImages) {
         const pages = await trx('pages').where({ slug: r.page }).whereIn('locale', LOCALES).select('id', 'locale');
