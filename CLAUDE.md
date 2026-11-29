@@ -85,6 +85,18 @@ source of truth for the Legal Insights and their Arabic in that period.
 
 Both of the last two are MySQL-only, dry by default, and safe to re-run.
 
+- **`scripts/site-images.mjs [--dry]`** applies `scripts/site-images.json`:
+  - Approved on 2026-11-29: Unsplash photos replacing the old WordPress
+    theme's demo images, and SEO filenames for the licensed January photos.
+    The logo, team photos and title cards are renamed too.
+  - Alt text is set per locale on the image blocks.
+  - Filenames carry no random suffix: the script overrides Strapi's
+    `generateFileName` while it uploads.
+  - Photos go in `migration/data/site-images/` (gitignored), downloaded from
+    `images.unsplash.com/<photo>?w=2400&q=82&fm=jpg`.
+  - The firm wants no red shemagh in photos. Use a white ghutra or no
+    headdress.
+
 **Preparing the production database (done once on 2026-11-29, repeatable):**
 cPanel → Backup → download `fakhernco_cms` → load it into local MySQL 8.4 →
 copy `../fakhernco-live-backup-2026-09-12/media/*` into `public/uploads/`.
@@ -96,7 +108,8 @@ Then, with Strapi stopped and `DATABASE_CLIENT=mysql DATABASE_NAME=…` set, run
 4. `migration/scripts/import-landing.mjs`
 5. `repair-dropped-blocks.mjs --apply`
 6. `attach-legacy-images.mjs --apply`
+7. `site-images.mjs`
 
-The result is in `.tmp/prod/fakhernco_cms-ready-2026-11-29.sql` (gitignored).
-The uploads it needs are the files in `public/uploads/` that its `files` table
-names.
+The result is `.tmp/prod/fakhernco_cms-ready-2026-11-29-images.sql`, and every
+file it references is in `.tmp/prod/uploads-ready-2026-11-29.tgz`. Both are
+gitignored, and that tarball is the `public/uploads/` the new host needs.
