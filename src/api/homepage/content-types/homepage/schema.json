@@ -40,6 +40,13 @@
         }
       }
     },
+    "heroSlides": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"],
+      "pluginOptions": { "i18n": { "localized": false } },
+      "description": "Hero photos shown as a slow crossfade, in this order. With one or none, the site falls back to heroImage. Wide landscape shots with calm sky on the text side."
+    },
     "heroImage": {
       "type": "media",
       "multiple": false,

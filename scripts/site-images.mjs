@@ -188,6 +188,25 @@ async function main() {
         log(`slot    ${s.page} ${s.gallery ? `gallery [${s.gallery}]` : `images [${s.images}]`}`);
       }
 
+      // ---- 3b. homepage hero slides -----------------------------------------
+      // heroSlides is not localised, but each locale's draft and published
+      // row holds its own relation rows, so all of them are written. heroImage
+      // becomes the first slide: the fallback when there are fewer than two.
+      if (M.homepageHero) {
+        const ids = M.homepageHero.slides.map((key) => fileFor(key).id);
+        for (const home of await trx('homepages').select('id')) {
+          if (DRY) continue;
+          const rel = { related_type: 'api::homepage.homepage', related_id: home.id };
+          await trx('files_related_mph').where({ ...rel, field: 'heroSlides' }).del();
+          for (const [i, fileId] of ids.entries()) {
+            await trx('files_related_mph').insert({ ...rel, file_id: fileId, field: 'heroSlides', order: i + 1 });
+          }
+          await trx('files_related_mph').where({ ...rel, field: 'heroImage' }).del();
+          await trx('files_related_mph').insert({ ...rel, file_id: ids[0], field: 'heroImage', order: 1 });
+        }
+        log(`hero    homepage slides [${M.homepageHero.slides}]`);
+      }
+
       // ---- 4. removals ------------------------------------------------------
       for (const r of M.removeImages) {
         const pages = await trx('pages').where({ slug: r.page }).whereIn('locale', LOCALES).select('id', 'locale');

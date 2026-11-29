@@ -240,6 +240,42 @@
         "ar": "اجتماع استشاري بين مستشارة وعميل",
         "de": "Beratungsgespräch zwischen einer Beraterin und einem Mandanten"
       }
+    },
+    {
+      "key": "HD",
+      "file": "abu-dhabi-sunset-skyline.jpg",
+      "unsplash": "4Udz10pJYLQ",
+      "photo": "photo-1685909201292-d86e15a63a1b",
+      "by": "Gamze Teoman",
+      "alt": {
+        "en": "Sunset over the Abu Dhabi skyline and the sea",
+        "ar": "غروب الشمس فوق أفق أبوظبي والبحر",
+        "de": "Sonnenuntergang über der Skyline von Abu Dhabi und dem Meer"
+      }
+    },
+    {
+      "key": "HC",
+      "file": "dubai-skyline-night.jpg",
+      "unsplash": "cV4qkkorDFY",
+      "photo": "photo-1462007895615-c8c073bebcd8",
+      "by": "Robert Bock",
+      "alt": {
+        "en": "Dubai skyline with the Burj Khalifa at night",
+        "ar": "أفق دبي ليلاً ويتوسطه برج خليفة",
+        "de": "Die Skyline von Dubai mit dem Burj Khalifa bei Nacht"
+      }
+    },
+    {
+      "key": "HA",
+      "file": "abu-dhabi-corniche-night.jpg",
+      "unsplash": "S5SQzWdUhoE",
+      "photo": "photo-1624317937315-0ced8736c9e9",
+      "by": "Kevin JD",
+      "alt": {
+        "en": "Abu Dhabi skyline at night from the Corniche breakwater",
+        "ar": "أفق أبوظبي ليلاً من كاسر الأمواج على الكورنيش",
+        "de": "Die Skyline von Abu Dhabi bei Nacht, vom Wellenbrecher an der Corniche aus gesehen"
+      }
     }
   ],
   "rename": [
@@ -419,5 +455,13 @@
       "_why": "A stock model from the old theme shown as the founder. Text only until a real photo exists."
     }
   ],
-  "_changes": "2026-11-29: the user asked for no red shemagh. D replaced by the licensed Dubai team photo (BT, white ghutra); C (red shemagh) replaced by LC2."
+  "_changes": "2026-11-29: the user asked for no red shemagh. D replaced by the licensed Dubai team photo (BT, white ghutra); C (red shemagh) replaced by LC2.",
+  "homepageHero": {
+    "slides": [
+      "HD",
+      "HC",
+      "HA"
+    ],
+    "_why": "Chosen by the user on 2026-11-29 (options D, C, A), in that order. heroImage is set to the first slide as the single-image fallback."
+  }
 }
