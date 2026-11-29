@@ -18,6 +18,20 @@ The web root of `cms.fakhernco.com` is `~/cms/public` (since 2026-11-29). The
 project itself, `.env` included, is outside it. The app's own keys are generated
 on the server into `~/cms/.secrets.json` by `app.js`.
 
+- **`~/cms/public/.htaccess`** holds the Passenger config (app root `~/cms`,
+  `app.js`, Node 22 from `~/nodevenv/cms/22`) and denies dotfiles.
+- **`~/cms/.htaccess`** only denies dotfiles, as a safety net. Apache applies a
+  parent folder's `.htaccess` to `public/` too, so it must never deny everything:
+  the 2026-10-12 block (a catch-all `<FilesMatch ".*">` deny) made Strapi answer
+  404 to every URL, because Apache handed it the 403 error page instead. That
+  block is kept in `~/cms/.htaccess.deactivated-2026-10-12`. To switch the CMS
+  off again, comment out the Passenger lines in `public/.htaccess`.
+- **`~/cms/node_modules`** is CloudLinux's symlink into the nodevenv. The deploy
+  script runs `npm ci` only when `node_modules/.fakher-installed-lock` does not
+  match the lockfile; a full install takes about 4 minutes.
+- **Errors:** UAPI `Stats::get_site_errors` (domain `cms.fakhernco.com`) shows
+  Apache's error log. There is no Strapi log file.
+
 ```bash
 curl -s https://cms.fakhernco.com/_deployed   # commit + boot time of the RUNNING process
 ```
@@ -33,8 +47,8 @@ pushes to it. The repo is public, so the clone needs no credentials.
    panel in it**. Deploying that leaves `/admin` dead while the API works.
 2. **Never build on a Mac and copy `node_modules`** — darwin-arm64 `sharp`
    cannot load on Linux; the deploy reports success and Strapi won't boot.
-3. **`public/uploads/` exists only on the server's disk** (154 files, no
-   backup in git). Any sync must exclude it. The old rsync command in git
+3. **`public/uploads/` exists only on the server's disk** (1,185 files since
+   2026-11-29, no backup in git; the local copy is `.tmp/prod/uploads-ready-2026-11-29.tgz`). Any sync must exclude it. The old rsync command in git
    history deletes it — never resurrect it.
 
 ## Locales
