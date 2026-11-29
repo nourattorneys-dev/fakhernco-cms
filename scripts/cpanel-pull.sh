@@ -142,19 +142,22 @@ log "deploying $OLD_SHA -> $NEW_SHA (node $(node -v 2>/dev/null || echo none), n
 # a download-and-unpack, not a compile, so it is far lighter than the build this
 # script exists to avoid — but it is still the heaviest thing here. Guarded so
 # it runs only when the lockfile genuinely moved.
-# node_modules/.package-lock.json is written by npm only when an install
-# COMPLETES, so its absence means the last install never finished. Without that
-# check a failed `npm ci` (which empties node_modules first) left the new lockfile
-# copied in, and the next run took the matching lockfiles as "already installed"
-# and booted Strapi on a half-empty node_modules (2026-11-29).
-if [ ! -f "$APP/node_modules/.package-lock.json" ] || ! cmp -s "$CLONE/package-lock.json" "$APP/package-lock.json"; then
-  log "lockfile changed (or the last install never finished) — installing production deps"
+# Install production deps unless node_modules was COMPLETELY installed from
+# this exact lockfile. The proof is our own marker, written only after npm ci
+# succeeds: neither "the lockfiles match" nor npm's own
+# node_modules/.package-lock.json survives a failed install reliably. On
+# 2026-11-29 an old npm crashed halfway through emptying node_modules, both of
+# those still looked fine, and Strapi was left without @strapi/strapi.
+LOCK_SUM="$(sha256sum "$CLONE/package-lock.json" | cut -d' ' -f1)"
+MARKER="$APP/node_modules/.fakher-installed-lock"
+if [ "$(cat "$MARKER" 2>/dev/null || true)" != "$LOCK_SUM" ]; then
+  log "dependencies not installed from this lockfile — running npm ci --omit=dev"
   cp "$CLONE/package.json" "$CLONE/package-lock.json" "$APP/"
   if ! ( cd "$APP" && npm ci --omit=dev --no-audit --no-fund ); then
-    rm -f "$APP/package-lock.json"   # so the next run retries the install
     log "ERROR: npm ci failed"
     exit 1
   fi
+  echo "$LOCK_SUM" > "$MARKER"
   log "dependencies installed"
 fi
 
