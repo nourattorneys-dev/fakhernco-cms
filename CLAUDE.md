@@ -63,7 +63,11 @@ pushes to it. The repo is public, so the clone needs no credentials.
   empty). The front end treats that 404 as "not translated yet".
 
 The contact controller (`src/api/contact-submission/controllers/submit.ts`)
-holds per-locale auto-reply copy in all three languages. `consent`
+holds per-locale auto-reply copy in all three languages. Since 2026-12-02 the
+**phone is required and the email optional** (the firm's choice: they call
+back). The auto-reply goes out only when an email was given; no email is stored
+as null. The phone check (7–20 digits, Arabic-Indic digits converted) is the
+same in fakhernco-web `ContactForm.tsx`, so keep the two in step. `consent`
 accepts boolean **and** the string `"true"` — FormData sends strings, and the
 strict `=== true` comparison once recorded `consent: false` on every enquiry.
 

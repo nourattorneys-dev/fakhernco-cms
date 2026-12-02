@@ -96,6 +96,26 @@ const clean = (v: unknown, max: number): string =>
 
 const looksLikeEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
+/**
+ * A number someone could dial: 7 to 20 digits, with only the usual spacing
+ * and punctuation around them (+, spaces, dots, dashes, brackets). Local
+ * forms such as "050 205 7209" pass as well as "+971 50 205 7209".
+ * The form runs the same check first (fakhernco-web ContactForm.tsx).
+ */
+/**
+ * Arabic-Indic (٠–٩) and Persian (۰–۹) digits to 0–9. An Arabic keyboard can
+ * type those into the phone field; converted, the number passes the check
+ * and is stored in a form the team can dial. The low 4 bits of each code
+ * point are the digit's value.
+ */
+const westernDigits = (v: string) =>
+  v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) & 0xf));
+
+const looksLikePhone = (v: string) => {
+  const digits = v.replace(/\D/g, '').length;
+  return /^[+\d\s().\-\/]+$/.test(v) && digits >= 7 && digits <= 20;
+};
+
 const escapeHtml = (v: string) =>
   v.replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -187,7 +207,7 @@ export default {
     const data = {
       name: clean(body.name, MAX.name),
       email: clean(body.email, MAX.email),
-      phone: clean(body.phone, MAX.phone),
+      phone: westernDigits(clean(body.phone, MAX.phone)),
       subject: clean(body.subject, MAX.subject),
       service: clean(body.service, MAX.service),
       message: clean(body.message, MAX.message),
@@ -214,17 +234,28 @@ export default {
       handled: false,
     };
 
-    const missing = (['name', 'email', 'message'] as const).filter((k) => !data[k]);
+    /*
+      Phone is required and email is optional (since 2026-12-02, at the firm's
+      request): the team calls enquirers back, and many write from a phone
+      without wanting to type an address. An email, when given, must still
+      look like one, because the acknowledgement is sent to it.
+    */
+    const missing = (['name', 'phone', 'message'] as const).filter((k) => !data[k]);
     if (missing.length) {
       return ctx.badRequest(`Missing required field(s): ${missing.join(', ')}`);
     }
-    if (!looksLikeEmail(data.email)) {
+    if (!looksLikePhone(data.phone)) {
+      return ctx.badRequest('Please provide a valid phone number.');
+    }
+    if (data.email && !looksLikeEmail(data.email)) {
       return ctx.badRequest('Please provide a valid email address.');
     }
 
     // 4. Persist first. Everything after this is best-effort.
+    //    No email is stored as null, not "": Strapi validates an email field's
+    //    format, and an empty string is not an address.
     const entry = await strapi.documents('api::contact-submission.contact-submission').create({
-      data,
+      data: { ...data, email: data.email || null },
     });
 
     // 5. Notify the firm.
@@ -233,14 +264,15 @@ export default {
       try {
         await deliver({
           to: notify,
-          replyTo: data.email,
+          // No email given: nothing to reply to, the team calls back instead.
+          replyTo: data.email || undefined,
           subject: `[fakhernco.com] ${data.subject || 'New enquiry'} — ${data.name}`,
           html: `
             <div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6">
               <h2 style="margin:0 0 12px">New enquiry</h2>
               <p><strong>Name:</strong> ${escapeHtml(data.name)}<br>
-                 <strong>Email:</strong> ${escapeHtml(data.email)}<br>
-                 <strong>Phone:</strong> ${escapeHtml(data.phone) || '—'}<br>
+                 <strong>Phone:</strong> <a href="tel:${escapeHtml(data.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(data.phone)}</a><br>
+                 <strong>Email:</strong> ${escapeHtml(data.email) || '—'}<br>
                  <strong>Service:</strong> ${escapeHtml(data.service) || '—'}<br>
                  <strong>Page:</strong> ${escapeHtml(data.sourcePage) || '—'}<br>
                  <strong>Language:</strong> ${data.submittedLocale}</p>
@@ -264,7 +296,8 @@ export default {
     const canSend =
       (process.env.RESEND_API_KEY || process.env.SMTP_PASS || '').startsWith('re_') ||
       Boolean(process.env.SMTP_HOST);
-    if (canSend) {
+    // Only when the enquirer gave an email: it is optional on the form.
+    if (canSend && data.email) {
       // Fall back rather than fail: an acknowledgement in the wrong language is
       // a poor outcome, but a locale added here without matching copy would
       // otherwise take the whole acknowledgement down.
