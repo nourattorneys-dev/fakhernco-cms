@@ -1,0 +1,266 @@
+[
+  {
+    "source": "/criminal-cases-representation",
+    "destination": "/criminal-cases",
+    "status": 301,
+    "reason": "v1 service page superseded by the nav-linked /criminal-cases/."
+  },
+  {
+    "source": "/lawyer-attestation-2",
+    "destination": "/lawyer-attestation",
+    "status": 301,
+    "reason": "WordPress slug collision — the '-2' suffix means the base slug was already taken."
+  },
+  {
+    "source": "/litigation",
+    "destination": "/litigation-dispute-resolution",
+    "status": 301,
+    "reason": "v1 service page ('OUR FOCUS' template) superseded by the litigation pillar."
+  },
+  {
+    "source": "/private-notary-services",
+    "destination": "/private-notary-attestation-services",
+    "status": 301,
+    "reason": "v1 service page superseded by the notary pillar."
+  },
+  {
+    "source": "/wills_for_non_muslims",
+    "destination": "/wills-and-estate-planning",
+    "status": 301,
+    "reason": "v1 service page superseded. Note: the only slug on the site using underscores."
+  },
+  {
+    "source": "/drafting-and-reviewing-contracts",
+    "destination": "/contracts-legal-document-drafting",
+    "status": 301,
+    "reason": "v1 service page superseded by the contracts pillar."
+  },
+  {
+    "source": "/true-copies-for-documents",
+    "destination": "/certified-true-copy-services",
+    "status": 301,
+    "reason": "v1 service page superseded by the nav-linked equivalent."
+  },
+  {
+    "source": "/legal-articles",
+    "destination": "/legal-insights",
+    "status": 301,
+    "reason": "Second blog archive competing with /legal-insights/. Keep one hub."
+  },
+  {
+    "source": "/footer",
+    "destination": null,
+    "status": 410,
+    "reason": "Bold Builder template page, indexed with the title \"Footer\". Serve 410."
+  },
+  {
+    "source": "/category/company-formation-corporate-services",
+    "destination": "/legal-insights/company-formation-corporate-services",
+    "status": 301,
+    "reason": "Category archive, 20 posts."
+  },
+  {
+    "source": "/category/contracts-real-estate",
+    "destination": "/legal-insights/contracts-real-estate",
+    "status": 301,
+    "reason": "Category archive, 20 posts."
+  },
+  {
+    "source": "/category/corporate-compliance-contracts",
+    "destination": "/legal-insights/corporate-compliance-contracts",
+    "status": 301,
+    "reason": "Category archive, 20 posts."
+  },
+  {
+    "source": "/category/emerging-areas-private-notary-integration",
+    "destination": "/legal-insights/emerging-areas-private-notary-integration",
+    "status": 301,
+    "reason": "Category archive, 20 posts."
+  },
+  {
+    "source": "/category/ip-emerging-legal-areas",
+    "destination": "/legal-insights/ip-emerging-legal-areas",
+    "status": 301,
+    "reason": "Category archive, 20 posts."
+  },
+  {
+    "source": "/category/litigation-dispute-resolution",
+    "destination": "/legal-insights/litigation-dispute-resolution",
+    "status": 301,
+    "reason": "Category archive, 20 posts."
+  },
+  {
+    "source": "/category/skp-business-federation-integration",
+    "destination": "/legal-insights/skp-business-federation-integration",
+    "status": 301,
+    "reason": "Category archive, 20 posts."
+  },
+  {
+    "source": "/author/fakher",
+    "destination": "/about-us",
+    "status": 301,
+    "reason": "Author archive — single author, thin. 301 rather than rebuild."
+  },
+  {
+    "source": "/sitemap_index.xml",
+    "destination": "/sitemap.xml",
+    "status": 301,
+    "reason": "Yoast index registered in Search Console."
+  },
+  {
+    "source": "/page-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "status": 301,
+    "reason": "Yoast child sitemap."
+  },
+  {
+    "source": "/post-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "status": 301,
+    "reason": "Yoast child sitemap."
+  },
+  {
+    "source": "/category-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "status": 301,
+    "reason": "Yoast child sitemap."
+  },
+  {
+    "source": "/author-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "status": 301,
+    "reason": "Yoast child sitemap."
+  },
+  {
+    "source": "/feed",
+    "destination": "/rss.xml",
+    "status": 301,
+    "reason": "RSS — serves 200 today; third-party readers still request it."
+  },
+  {
+    "source": "/comments/feed",
+    "destination": "/rss.xml",
+    "status": 301,
+    "reason": "Comment feed."
+  },
+  {
+    "source": "/category/achievements",
+    "destination": "/legal-insights/achievements",
+    "status": 301,
+    "reason": "Achievements category archive, added on WordPress 2026-11-12."
+  },
+  {
+    "source": "/ar/category/company-formation-corporate-services",
+    "destination": "/ar/legal-insights/company-formation-corporate-services",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/contracts-real-estate",
+    "destination": "/ar/legal-insights/contracts-real-estate",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/corporate-compliance-contracts",
+    "destination": "/ar/legal-insights/corporate-compliance-contracts",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/emerging-areas-private-notary-integration",
+    "destination": "/ar/legal-insights/emerging-areas-private-notary-integration",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/ip-emerging-legal-areas",
+    "destination": "/ar/legal-insights/ip-emerging-legal-areas",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/litigation-dispute-resolution",
+    "destination": "/ar/legal-insights/litigation-dispute-resolution",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/skp-business-federation-integration",
+    "destination": "/ar/legal-insights/skp-business-federation-integration",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/category/achievements",
+    "destination": "/ar/legal-insights/achievements",
+    "status": 301,
+    "reason": "Arabic category archive (TranslatePress); Arabic articles since 2026-11."
+  },
+  {
+    "source": "/ar/legal-articles",
+    "destination": "/ar/legal-insights",
+    "status": 301,
+    "reason": "Arabic counterpart of /legal-articles."
+  },
+  {
+    "source": "/author/admin_user",
+    "destination": "/meet-your-advocates",
+    "status": 301,
+    "reason": "WordPress author archive of the account shown as Mohamed Fekry; no author pages on the new site."
+  },
+  {
+    "source": "/ar/author/admin_user",
+    "destination": "/ar/meet-your-advocates",
+    "status": 301,
+    "reason": "Arabic counterpart of /author/admin_user."
+  },
+  {
+    "source": "/ar/author/fakher",
+    "destination": "/ar/about-us",
+    "status": 301,
+    "reason": "Arabic counterpart of /author/fakher."
+  },
+  {
+    "source": "/ar/criminal-cases-representation",
+    "destination": "/ar/criminal-cases",
+    "status": 301,
+    "reason": "Arabic counterpart of /criminal-cases-representation."
+  },
+  {
+    "source": "/ar/lawyer-attestation-2",
+    "destination": "/ar/lawyer-attestation",
+    "status": 301,
+    "reason": "Arabic counterpart of /lawyer-attestation-2."
+  },
+  {
+    "source": "/ar/litigation",
+    "destination": "/ar/litigation-dispute-resolution",
+    "status": 301,
+    "reason": "Arabic counterpart of /litigation."
+  },
+  {
+    "source": "/ar/private-notary-services",
+    "destination": "/ar/private-notary-attestation-services",
+    "status": 301,
+    "reason": "Arabic counterpart of /private-notary-services."
+  },
+  {
+    "source": "/ar/wills_for_non_muslims",
+    "destination": "/ar/wills-and-estate-planning",
+    "status": 301,
+    "reason": "Arabic counterpart of /wills_for_non_muslims."
+  },
+  {
+    "source": "/ar/drafting-and-reviewing-contracts",
+    "destination": "/ar/contracts-legal-document-drafting",
+    "status": 301,
+    "reason": "Arabic counterpart of /drafting-and-reviewing-contracts."
+  },
+  {
+    "source": "/ar/true-copies-for-documents",
+    "destination": "/ar/certified-true-copy-services",
+    "status": 301,
+    "reason": "Arabic counterpart of /true-copies-for-documents."
+  }
+]

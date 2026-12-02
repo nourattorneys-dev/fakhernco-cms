@@ -1,0 +1,884 @@
+{
+  "_about": "The site's photographs: new Unsplash photos replacing the old WordPress theme's demo images, SEO names and alt text (en/ar/de) for the licensed January 2026 set, and which page slot shows which photo. Applied by scripts/site-images.mjs. Unsplash photos are free under the Unsplash License (no attribution required); the photographer is recorded in each file's caption anyway.",
+  "new": [
+    {
+      "key": "L",
+      "file": "modern-office-meeting-room.jpg",
+      "unsplash": "ONe-snuCaqQ",
+      "photo": "photo-1606836591695-4d58a73eba1e",
+      "by": "Rodeo Project Management Software",
+      "alt": {
+        "en": "Colleagues meeting in a glass-walled office meeting room",
+        "ar": "اجتماع عمل في قاعة اجتماعات زجاجية بمكتب حديث",
+        "de": "Besprechung in einem verglasten Konferenzraum"
+      }
+    },
+    {
+      "key": "M",
+      "file": "team-reviewing-documents.jpg",
+      "unsplash": "O2o1hzDA7iE",
+      "photo": "photo-1551135049-8a33b5883817",
+      "by": "Sebastian Herrmann",
+      "alt": {
+        "en": "Four colleagues reviewing documents together at a table",
+        "ar": "أربعة زملاء يراجعون المستندات معاً على طاولة",
+        "de": "Vier Kollegen prüfen gemeinsam Unterlagen an einem Tisch"
+      }
+    },
+    {
+      "key": "G",
+      "file": "law-reports-bookshelf.jpg",
+      "unsplash": "20fmGtxKs_I",
+      "photo": "photo-1619771766980-368d32e44b82",
+      "by": "Nasser Eledroos",
+      "alt": {
+        "en": "Bound volumes of law reports on a wooden shelf",
+        "ar": "مجلدات من المراجع القانونية على رف خشبي",
+        "de": "Gebundene juristische Fachbände in einem Holzregal"
+      }
+    },
+    {
+      "key": "F",
+      "file": "law-books-and-notebook.jpg",
+      "unsplash": "EKy2OTRPXdw",
+      "photo": "photo-1423592707957-3b212afa6733",
+      "by": "Mikhail Pavstyuk",
+      "alt": {
+        "en": "Stacked books beside an open notebook and pen",
+        "ar": "كتب مرصوصة بجانب دفتر مفتوح وقلم",
+        "de": "Gestapelte Bücher neben einem aufgeschlagenen Notizbuch und einem Stift"
+      }
+    },
+    {
+      "key": "I",
+      "file": "signing-a-document.jpg",
+      "unsplash": "OQMZwNd3ThU",
+      "photo": "photo-1450101499163-c8848c66ca85",
+      "by": "Scott Graham",
+      "alt": {
+        "en": "Hand signing a document with a pen",
+        "ar": "يد توقّع مستنداً بالقلم",
+        "de": "Eine Hand unterschreibt ein Dokument mit einem Stift"
+      }
+    },
+    {
+      "key": "R",
+      "file": "taking-notes-beside-laptop.jpg",
+      "unsplash": "lbO1iCnbTW0",
+      "photo": "photo-1615914143778-1a1a6e50c5dd",
+      "by": "Vadim Bozhko",
+      "alt": {
+        "en": "Taking handwritten notes beside a laptop",
+        "ar": "تدوين ملاحظات بخط اليد بجانب حاسوب محمول",
+        "de": "Handschriftliche Notizen neben einem Laptop"
+      }
+    },
+    {
+      "key": "B",
+      "file": "dubai-skyline-burj-khalifa.jpg",
+      "unsplash": "v3F5gFBRwCA",
+      "photo": "photo-1579525612525-053cd3e8cbd7",
+      "by": "Nick Fewings",
+      "alt": {
+        "en": "Dubai skyline with the Burj Khalifa",
+        "ar": "أفق دبي ويتوسطه برج خليفة",
+        "de": "Die Skyline von Dubai mit dem Burj Khalifa"
+      }
+    },
+    {
+      "key": "A",
+      "file": "abu-dhabi-skyline-beach.jpg",
+      "unsplash": "hNg-zO_mHQk",
+      "photo": "photo-1603565095944-2a6f33bb517c",
+      "by": "Nick Fewings",
+      "alt": {
+        "en": "Abu Dhabi skyline across the water from the beach",
+        "ar": "أفق أبوظبي كما يبدو من الشاطئ",
+        "de": "Die Skyline von Abu Dhabi, vom Strand aus gesehen"
+      }
+    },
+    {
+      "key": "J",
+      "file": "pen-writing-on-paper.jpg",
+      "unsplash": "fTRZAC-uri4",
+      "photo": "photo-1648712898089-4435bc87b587",
+      "by": "Masjid MABA",
+      "alt": {
+        "en": "Close-up of a pen writing on paper",
+        "ar": "قلم يكتب على ورقة عن قرب",
+        "de": "Nahaufnahme eines Stifts, der auf Papier schreibt"
+      }
+    },
+    {
+      "key": "S14",
+      "file": "lady-justice-statue-and-gavel.jpg",
+      "unsplash": "YFz39MOmxnQ",
+      "photo": "photo-1774898988393-5c752e4d55e9",
+      "by": "Sasun Bughdaryan",
+      "alt": {
+        "en": "Statue of Lady Justice beside a gavel and an open book",
+        "ar": "تمثال العدالة بجانب مطرقة وكتاب مفتوح",
+        "de": "Justitia-Statue neben einem Richterhammer und einem aufgeschlagenen Buch"
+      }
+    },
+    {
+      "key": "K",
+      "file": "hand-signing-contract.jpg",
+      "unsplash": "wB9iWZKwljw",
+      "photo": "photo-1627518788331-b3b7fdaa382f",
+      "by": "Signature Pro",
+      "alt": {
+        "en": "Close-up of a hand signing a printed contract",
+        "ar": "يد توقّع عقداً مطبوعاً عن قرب",
+        "de": "Nahaufnahme einer Hand, die einen Vertrag unterschreibt"
+      }
+    },
+    {
+      "key": "U",
+      "file": "man-in-kandura-dubai.jpg",
+      "unsplash": "gm_Vztl7w84",
+      "photo": "photo-1607596798924-ae8a3d31090b",
+      "by": "Malik Shibly",
+      "alt": {
+        "en": "Man in a white kandura walking along a street in Dubai",
+        "ar": "رجل بالكندورة البيضاء يسير في أحد شوارع دبي",
+        "de": "Mann in weißer Kandura auf einer Straße in Dubai"
+      }
+    },
+    {
+      "key": "P",
+      "file": "business-handshake-office.jpg",
+      "unsplash": "lZXX-QVdyXY",
+      "photo": "photo-1758519288905-38b7b00c1023",
+      "by": "Vitaly Gariev",
+      "alt": {
+        "en": "Two businessmen shaking hands across an office table",
+        "ar": "رجلا أعمال يتصافحان على طاولة في المكتب",
+        "de": "Zwei Geschäftsleute reichen sich am Bürotisch die Hand"
+      }
+    },
+    {
+      "key": "O",
+      "file": "wooden-gavel.jpg",
+      "unsplash": "veNb0DDegzE",
+      "photo": "photo-1593115057322-e94b77572f20",
+      "by": "Tingey Injury Law Firm",
+      "alt": {
+        "en": "Wooden gavel on a white surface",
+        "ar": "مطرقة خشبية على سطح أبيض",
+        "de": "Holzhammer auf weißem Untergrund"
+      }
+    },
+    {
+      "key": "T",
+      "file": "abu-dhabi-waterfront-towers.jpg",
+      "unsplash": "J1dkREbfefU",
+      "photo": "photo-1668060742975-9a462159b0bd",
+      "by": "Karthik B K",
+      "alt": {
+        "en": "Abu Dhabi towers along the waterfront",
+        "ar": "أبراج أبوظبي على الواجهة البحرية",
+        "de": "Hochhäuser an der Uferfront von Abu Dhabi"
+      }
+    },
+    {
+      "key": "S",
+      "file": "laptop-and-notebook-desk.jpg",
+      "unsplash": "Mw9KxYkqsnk",
+      "photo": "photo-1544654803-b69140b285a1",
+      "by": "Marissa Grootes",
+      "alt": {
+        "en": "Laptop and spiral notebook on a white desk",
+        "ar": "حاسوب محمول ودفتر على مكتب أبيض",
+        "de": "Laptop und Spiralblock auf einem weißen Schreibtisch"
+      }
+    },
+    {
+      "key": "H6",
+      "file": "legal-consultation-handshake.jpg",
+      "unsplash": "qFSQFSmfZkA",
+      "photo": "photo-1686771416282-3888ddaf249b",
+      "by": "Mina Rad",
+      "alt": {
+        "en": "Handshake across a desk at the start of a consultation",
+        "ar": "مصافحة على طاولة المكتب في بداية الاستشارة",
+        "de": "Händedruck am Schreibtisch zu Beginn einer Beratung"
+      }
+    },
+    {
+      "key": "X",
+      "file": "writing-on-clipboard-document.jpg",
+      "unsplash": "KW-Mhg8m0Lo",
+      "photo": "photo-1664463760676-7e59e787e137",
+      "by": "Annika Wischnewsky",
+      "alt": {
+        "en": "Writing on a document held on a clipboard",
+        "ar": "تدوين على مستند مثبّت على لوح أوراق",
+        "de": "Notizen auf einem Dokument auf einem Klemmbrett"
+      }
+    },
+    {
+      "key": "L9",
+      "file": "typing-on-laptop-with-notebook.jpg",
+      "unsplash": "kA50vHmCxbk",
+      "photo": "photo-1663524789611-2c8330848379",
+      "by": "Kelly Sikkema",
+      "alt": {
+        "en": "Typing on a laptop beside a notebook and pencil",
+        "ar": "الكتابة على حاسوب محمول بجانب دفتر وقلم رصاص",
+        "de": "Tippen auf einem Laptop neben Notizbuch und Bleistift"
+      }
+    },
+    {
+      "key": "LC2",
+      "file": "legal-consultation-meeting.jpg",
+      "unsplash": "M5k978V3qBc",
+      "photo": "photo-1714974528703-e5ad41abc259",
+      "by": "Vitaly Gariev",
+      "alt": {
+        "en": "Consultation meeting between an advisor and a client",
+        "ar": "اجتماع استشاري بين مستشارة وعميل",
+        "de": "Beratungsgespräch zwischen einer Beraterin und einem Mandanten"
+      }
+    },
+    {
+      "key": "HD",
+      "file": "abu-dhabi-sunset-skyline.jpg",
+      "unsplash": "4Udz10pJYLQ",
+      "photo": "photo-1685909201292-d86e15a63a1b",
+      "by": "Gamze Teoman",
+      "alt": {
+        "en": "Sunset over the Abu Dhabi skyline and the sea",
+        "ar": "غروب الشمس فوق أفق أبوظبي والبحر",
+        "de": "Sonnenuntergang über der Skyline von Abu Dhabi und dem Meer"
+      }
+    },
+    {
+      "key": "HC",
+      "file": "dubai-skyline-night.jpg",
+      "unsplash": "cV4qkkorDFY",
+      "photo": "photo-1462007895615-c8c073bebcd8",
+      "by": "Robert Bock",
+      "alt": {
+        "en": "Dubai skyline with the Burj Khalifa at night",
+        "ar": "أفق دبي ليلاً ويتوسطه برج خليفة",
+        "de": "Die Skyline von Dubai mit dem Burj Khalifa bei Nacht"
+      }
+    },
+    {
+      "key": "HA",
+      "file": "abu-dhabi-corniche-night.jpg",
+      "unsplash": "S5SQzWdUhoE",
+      "photo": "photo-1624317937315-0ced8736c9e9",
+      "by": "Kevin JD",
+      "alt": {
+        "en": "Abu Dhabi skyline at night from the Corniche breakwater",
+        "ar": "أفق أبوظبي ليلاً من كاسر الأمواج على الكورنيش",
+        "de": "Die Skyline von Abu Dhabi bei Nacht, vom Wellenbrecher an der Corniche aus gesehen"
+      }
+    },
+    {
+      "key": "LIT_H",
+      "file": "courthouse-columns.jpg",
+      "unsplash": "ICXMkhRdquA",
+      "photo": "photo-1483600516620-7254872369ae",
+      "by": "Jesse Collins",
+      "alt": {
+        "en": "Stone columns of a courthouse seen from below",
+        "ar": "أعمدة حجرية لمبنى محكمة من الأسفل",
+        "de": "Steinsäulen eines Gerichtsgebäudes, von unten gesehen"
+      }
+    },
+    {
+      "key": "LIT_B1",
+      "file": "case-files-stacked.jpg",
+      "unsplash": "snNHKZ-mGfE",
+      "photo": "photo-1583521214690-73421a1829a9",
+      "by": "Wesley Tingey",
+      "alt": {
+        "en": "Stacks of case files and folders in an office",
+        "ar": "أكوام من ملفات القضايا والمجلدات في مكتب",
+        "de": "Stapel von Fallakten und Ordnern in einem Büro"
+      }
+    },
+    {
+      "key": "LIT_B2",
+      "file": "legal-strategy-meeting.jpg",
+      "unsplash": "omGSZqBXkqY",
+      "photo": "photo-1714974528737-3e6c7e4d11af",
+      "by": "Vitaly Gariev",
+      "alt": {
+        "en": "Advisers and a client discussing strategy at a table",
+        "ar": "مستشارون وعميل يناقشون الاستراتيجية حول طاولة",
+        "de": "Berater und ein Mandant besprechen die Strategie am Tisch"
+      }
+    },
+    {
+      "key": "CON_H",
+      "file": "signing-a-contract-document.jpg",
+      "unsplash": "GJao3ZTX9gU",
+      "photo": "photo-1521791055366-0d553872125f",
+      "by": "Cytonn Photography",
+      "alt": {
+        "en": "Hand signing a contract on a wooden desk",
+        "ar": "يد توقّع عقداً على مكتب خشبي",
+        "de": "Eine Hand unterschreibt einen Vertrag auf einem Holzschreibtisch"
+      }
+    },
+    {
+      "key": "CON_B1",
+      "file": "fountain-pen-writing.jpg",
+      "unsplash": "iqP50nJaLKk",
+      "photo": "photo-1710010966147-35c53f427a9b",
+      "by": "Beku Kanomi",
+      "alt": {
+        "en": "Fountain pen writing on paper",
+        "ar": "قلم حبر يكتب على الورق",
+        "de": "Füllfederhalter beim Schreiben auf Papier"
+      }
+    },
+    {
+      "key": "CON_B2",
+      "file": "agreement-handshake.jpg",
+      "unsplash": "_XeQ8XEWb4Q",
+      "photo": "photo-1672380135241-c024f7fbfa13",
+      "by": "Radission US",
+      "alt": {
+        "en": "Handshake across a desk after reaching an agreement",
+        "ar": "مصافحة عبر المكتب بعد التوصل إلى اتفاق",
+        "de": "Händedruck über den Schreibtisch nach einer Einigung"
+      }
+    },
+    {
+      "key": "COM_H",
+      "file": "dubai-downtown-aerial.jpg",
+      "unsplash": "A4NHAdjQjoE",
+      "photo": "photo-1640184713836-60f18383a66b",
+      "by": "Kate Trysh",
+      "alt": {
+        "en": "Aerial view of Downtown Dubai and its financial district",
+        "ar": "منظر جوي لوسط مدينة دبي ومركزها المالي",
+        "de": "Luftaufnahme von Downtown Dubai und dem Finanzviertel"
+      }
+    },
+    {
+      "key": "COM_B1",
+      "file": "business-team-planning.jpg",
+      "unsplash": "wR56AUlEsE4",
+      "photo": "photo-1630487656049-6db93a53a7e9",
+      "by": "Andreea Avramescu",
+      "alt": {
+        "en": "Business team planning around a table",
+        "ar": "فريق عمل يخطط حول طاولة",
+        "de": "Geschäftsteam bei der Planung am Tisch"
+      }
+    },
+    {
+      "key": "COM_B2",
+      "file": "founders-working-together.jpg",
+      "unsplash": "Of_m3hMsoAA",
+      "photo": "photo-1572021335469-31706a17aaef",
+      "by": "Jud Mackrill",
+      "alt": {
+        "en": "Founders working together at a laptop",
+        "ar": "مؤسسو شركة يعملون معاً على حاسوب محمول",
+        "de": "Gründer arbeiten gemeinsam an einem Laptop"
+      }
+    },
+    {
+      "key": "PER_H",
+      "file": "private-consultation.jpg",
+      "unsplash": "7RWBSYA9Rro",
+      "photo": "photo-1611095790444-1dfa35e37b52",
+      "by": "Docusign",
+      "alt": {
+        "en": "Two men in a relaxed private consultation",
+        "ar": "رجلان في استشارة خاصة هادئة",
+        "de": "Zwei Männer in einem ruhigen, vertraulichen Gespräch"
+      }
+    },
+    {
+      "key": "PER_B1",
+      "file": "one-to-one-meeting.jpg",
+      "unsplash": "Q2lxBgJ0eY0",
+      "photo": "photo-1752650732799-6e81d5f4c398",
+      "by": "Vitaly Gariev",
+      "alt": {
+        "en": "Two women in a one-to-one meeting at a desk",
+        "ar": "امرأتان في لقاء ثنائي على مكتب",
+        "de": "Zwei Frauen in einem Einzelgespräch am Schreibtisch"
+      }
+    },
+    {
+      "key": "PER_B2",
+      "file": "client-meeting-discussion.jpg",
+      "unsplash": "iPheGw7_UaI",
+      "photo": "photo-1758518731462-d091b0b4ed0d",
+      "by": "Vitaly Gariev",
+      "alt": {
+        "en": "Advisers meeting a client at an office table",
+        "ar": "مستشارون يلتقون عميلاً على طاولة في المكتب",
+        "de": "Berater treffen einen Mandanten am Bürotisch"
+      }
+    },
+    {
+      "key": "NOT_H",
+      "file": "notary-stamp-on-document.jpg",
+      "unsplash": "7PMGUqYQpYc",
+      "photo": "photo-1619418602850-35ad20aa1700",
+      "by": "Markus Spiske",
+      "alt": {
+        "en": "Rubber stamp on an open legal document",
+        "ar": "ختم مطاطي على مستند قانوني مفتوح",
+        "de": "Stempel auf einem aufgeschlagenen juristischen Dokument"
+      }
+    },
+    {
+      "key": "NOT_B1",
+      "file": "passport-visa-stamps.jpg",
+      "unsplash": "yMhTgr2zdVM",
+      "photo": "photo-1654163600175-efc47ce20b29",
+      "by": "Global Residence Index",
+      "alt": {
+        "en": "Open passport with visa and entry stamps",
+        "ar": "جواز سفر مفتوح عليه تأشيرة وأختام دخول",
+        "de": "Geöffneter Reisepass mit Visum und Einreisestempeln"
+      }
+    },
+    {
+      "key": "NOT_B2",
+      "file": "fountain-pen-handwritten-letter.jpg",
+      "unsplash": "hjwKMkehBco",
+      "photo": "photo-1473186505569-9c61870c11f9",
+      "by": "Álvaro Serrano",
+      "alt": {
+        "en": "Fountain pen resting on a handwritten letter",
+        "ar": "قلم حبر على رسالة مكتوبة بخط اليد",
+        "de": "Füllfederhalter auf einem handgeschriebenen Brief"
+      }
+    },
+    {
+      "key": "HP1",
+      "file": "team-meeting-city-view.jpg",
+      "unsplash": "YyJNda7nsPo",
+      "photo": "photo-1758691737568-a1572060ce5a",
+      "by": "Vitaly Gariev",
+      "alt": {
+        "en": "Team meeting in an office with a city view",
+        "ar": "اجتماع فريق في مكتب يطل على المدينة",
+        "de": "Teambesprechung in einem Büro mit Blick auf die Stadt"
+      }
+    },
+    {
+      "key": "HP2",
+      "file": "advisers-reviewing-documents.jpg",
+      "unsplash": "LS5dCL0NkhE",
+      "photo": "photo-1714974528718-b3b52f91c334",
+      "by": "Vitaly Gariev",
+      "alt": {
+        "en": "Advisers reviewing documents with a client",
+        "ar": "مستشارون يراجعون المستندات مع عميل",
+        "de": "Berater prüfen Unterlagen mit einem Mandanten"
+      }
+    },
+    {
+      "key": "CLI",
+      "file": "client-meeting-tablet.jpg",
+      "unsplash": "K0c8ko3e6AA",
+      "photo": "photo-1551836022-4c4c79ecde51",
+      "by": "Amy Hirschi",
+      "alt": {
+        "en": "Two women discussing a matter over a tablet",
+        "ar": "امرأتان تناقشان مسألة على جهاز لوحي",
+        "de": "Zwei Frauen besprechen ein Anliegen an einem Tablet"
+      }
+    },
+    {
+      "key": "INT",
+      "file": "team-collaboration-table.jpg",
+      "unsplash": "ZT5v0puBjZI",
+      "photo": "photo-1622675363311-3e1904dc1885",
+      "by": "Mapbox",
+      "alt": {
+        "en": "Team collaborating around a shared table",
+        "ar": "فريق يتعاون حول طاولة مشتركة",
+        "de": "Team arbeitet gemeinsam an einem großen Tisch"
+      }
+    },
+    {
+      "key": "SKP",
+      "file": "business-panel-discussion.jpg",
+      "unsplash": "nwLTVwb7DbU",
+      "photo": "photo-1561489396-888724a1543d",
+      "by": "Evangeline Shaw",
+      "alt": {
+        "en": "Panel discussion at a business conference",
+        "ar": "جلسة نقاش في مؤتمر أعمال",
+        "de": "Podiumsdiskussion auf einer Wirtschaftskonferenz"
+      }
+    },
+    {
+      "key": "PAR",
+      "file": "business-networking-event.jpg",
+      "unsplash": "OsuDfn4vtLA",
+      "photo": "photo-1775163560631-6ff15eb2fa1f",
+      "by": "Olena Kholina",
+      "alt": {
+        "en": "Professionals networking at a business event",
+        "ar": "مهنيون يتواصلون في فعالية أعمال",
+        "de": "Fachleute beim Networking auf einer Wirtschaftsveranstaltung"
+      }
+    },
+    {
+      "key": "FAM",
+      "file": "family-business-generations.jpg",
+      "unsplash": "n_4iTY1KmDE",
+      "photo": "photo-1550071593-fd1bdaf1f93c",
+      "by": "Emma Dau",
+      "alt": {
+        "en": "Two generations working together at a laptop",
+        "ar": "جيلان يعملان معاً على حاسوب محمول",
+        "de": "Zwei Generationen arbeiten gemeinsam an einem Laptop"
+      }
+    },
+    {
+      "key": "FOR",
+      "file": "globe-international.jpg",
+      "unsplash": "xv7DTjnx2YQ",
+      "photo": "photo-1594450281353-5a7a067358cc",
+      "by": "Arpit Rastogi",
+      "alt": {
+        "en": "Antique globe on a desk",
+        "ar": "كرة أرضية قديمة على مكتب",
+        "de": "Alter Globus auf einem Schreibtisch"
+      }
+    },
+    {
+      "key": "HP_PALM",
+      "file": "abu-dhabi-skyline-palm-park.jpg",
+      "unsplash": "Pw4qJtaIWVc",
+      "photo": "photo-1762687508992-effc04be64b8",
+      "by": "Jean Carlo Emer",
+      "alt": {
+        "en": "Abu Dhabi skyline beyond a park lake lined with palm trees",
+        "ar": "أفق أبوظبي خلف بحيرة في حديقة تحيط بها أشجار النخيل",
+        "de": "Die Skyline von Abu Dhabi hinter einem Parksee mit Palmen"
+      }
+    },
+    {
+      "key": "HP_DUSK",
+      "file": "dubai-burj-khalifa-dusk.jpg",
+      "unsplash": "Fr6zexbmjmc",
+      "photo": "photo-1512453979798-5ea266f8880c",
+      "by": "David Rodrigo",
+      "alt": {
+        "en": "Burj Khalifa and Sheikh Zayed Road in Dubai at dusk",
+        "ar": "برج خليفة وشارع الشيخ زايد في دبي عند الغروب",
+        "de": "Burj Khalifa und die Sheikh Zayed Road in Dubai in der Abenddämmerung"
+      }
+    }
+  ],
+  "rename": [
+    {
+      "key": "BT",
+      "from": "business-team-in-dubai-2025-03-18-15-08-40-utc-scaled.jpg",
+      "file": "business-team-dubai-skyline.jpg",
+      "alt": {
+        "en": "Business team shaking hands with a client against the Dubai skyline",
+        "ar": "فريق أعمال يصافح عميلاً أمام أفق دبي",
+        "de": "Geschäftsteam begrüßt einen Mandanten vor der Skyline von Dubai"
+      }
+    },
+    {
+      "key": "BG",
+      "from": "group-business-people-and-lawyers-legal-contract-2025-03-08-13-26-33-utc-scaled.jpg",
+      "file": "lawyers-reviewing-contract.jpg",
+      "alt": {
+        "en": "Lawyers reviewing a contract at a desk beside a gavel",
+        "ar": "محامون يراجعون عقداً على مكتب بجانب مطرقة",
+        "de": "Juristen prüfen einen Vertrag am Schreibtisch neben einem Richterhammer"
+      }
+    },
+    {
+      "key": "BC",
+      "from": "close-up-photo-of-business-woman-and-man-signing-a-2025-04-10-00-26-29-utc-scaled.jpg",
+      "file": "contract-signing-close-up.jpg",
+      "alt": {
+        "en": "Close-up of a contract being signed",
+        "ar": "توقيع عقد عن قرب",
+        "de": "Nahaufnahme einer Vertragsunterzeichnung"
+      }
+    },
+    {
+      "key": "BN",
+      "from": "hand-man-stamping-documents-notary-public-in-offic-2025-03-09-13-11-43-utc-scaled.jpg",
+      "file": "notary-stamping-documents.jpg",
+      "alt": {
+        "en": "Notary stamping documents at a desk",
+        "ar": "كاتب عدل يختم المستندات على مكتبه",
+        "de": "Notar stempelt Dokumente am Schreibtisch"
+      }
+    },
+    {
+      "key": "BD",
+      "from": "business-and-lawyers-discussing-contract-papers-wi-2025-12-22-14-21-12-utc-scaled.jpg",
+      "file": "handshake-over-contract.jpg",
+      "alt": {
+        "en": "Handshake over contract papers, with a gavel and scales on the desk",
+        "ar": "مصافحة فوق أوراق العقد، ومطرقة وميزان على المكتب",
+        "de": "Händedruck über Vertragsunterlagen, mit Richterhammer und Waage auf dem Tisch"
+      }
+    },
+    {
+      "key": "BP",
+      "from": "property-sales-staff-submit-land-mortgage-contract-2026-01-06-09-01-48-utc-scaled.jpg",
+      "file": "property-contract-signing.jpg",
+      "alt": {
+        "en": "Signing a property contract beside a model house",
+        "ar": "توقيع عقد عقاري بجانب مجسّم منزل",
+        "de": "Unterzeichnung eines Immobilienvertrags neben einem Hausmodell"
+      }
+    },
+    {
+      "key": "BM",
+      "from": "business-people-meeting-using-laptop-computer-calc-2026-01-07-00-52-47-utc-scaled.jpg",
+      "file": "financial-report-meeting.jpg",
+      "alt": {
+        "en": "Team reviewing a financial report and charts in a meeting",
+        "ar": "فريق يراجع تقريراً مالياً ورسوماً بيانية في اجتماع",
+        "de": "Team bespricht einen Finanzbericht mit Diagrammen"
+      }
+    },
+    {
+      "key": "LOGO",
+      "from": "Fakher-Logo-new.png",
+      "file": "fakher-co-logo.png",
+      "alt": {
+        "en": "Fakher & Co logo",
+        "ar": "شعار فاخر ومشاركوه",
+        "de": "Logo von Fakher & Co"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "page": "about-us",
+      "gallery": [
+        "L",
+        "M",
+        "G"
+      ]
+    },
+    {
+      "page": "about-us",
+      "images": [
+        "F",
+        "I",
+        "R",
+        "B",
+        "A",
+        "BT",
+        "J"
+      ],
+      "_sections": [
+        "The Foundation of Expertise",
+        "The Vision Takes Form: The Launch of Fakher & Co",
+        "Expanding Our Expertise",
+        "Earning Regional Recognition",
+        "Deepening Our Roots in the UAE",
+        "Embracing a Digital-First, Client-Centric Future",
+        "A Message from Our Founder"
+      ]
+    },
+    {
+      "page": "services",
+      "images": [
+        "BD",
+        "BG",
+        "BC",
+        "BM"
+      ],
+      "_sections": [
+        "Comprehensive Legal Solutions",
+        "Litigation & Dispute Resolution",
+        "Contracts & Legal Document Drafting",
+        "Company Formation & Corporate Services"
+      ]
+    },
+    {
+      "page": "our-unwavering-principles",
+      "gallery": [
+        "S14",
+        "K",
+        "U"
+      ]
+    },
+    {
+      "page": "our-unwavering-principles",
+      "images": [
+        "P"
+      ],
+      "_sections": [
+        "Your Interests Always Come First"
+      ]
+    },
+    {
+      "page": "why-choose-fakherco",
+      "gallery": [
+        "O",
+        "T",
+        "S"
+      ]
+    },
+    {
+      "page": "legal-consultations",
+      "gallery": [
+        "H6",
+        "X",
+        "L9"
+      ]
+    },
+    {
+      "page": "legal-consultations",
+      "images": [
+        "LC2"
+      ],
+      "_sections": [
+        "Why Seek a Legal Consultation with Fakher & Co?"
+      ]
+    }
+  ],
+  "removeImages": [
+    {
+      "page": "meet-your-advocates",
+      "index": 0,
+      "_why": "A stock model from the old theme shown as the founder. Text only until a real photo exists."
+    }
+  ],
+  "_changes": "2026-11-29: the user asked for no red shemagh. D replaced by the licensed Dubai team photo (BT, white ghutra); C (red shemagh) replaced by LC2.",
+  "homepageHero": {
+    "slides": [
+      "HP_PALM",
+      "HP_DUSK",
+      "HA"
+    ],
+    "_why": "Chosen by the user on 2026-11-29: the Abu Dhabi palm park and Dubai at dusk replaced the sunset and Dubai-at-night slides; the Abu Dhabi Corniche at night stays third. heroImage is set to the first slide as the single-image fallback."
+  },
+  "practiceAreaHeroes": {
+    "litigation-dispute-resolution": "LIT_H",
+    "contracts-legal-document-drafting": "CON_H",
+    "company-formation-corporate-services": "COM_H",
+    "personal-criminal-legal-services": "PER_H",
+    "private-notary-attestation-services": "NOT_H",
+    "_why": "Shown in the header of the practice area page and of each of its service pages."
+  },
+  "insertImages": [
+    {
+      "table": "practice_areas",
+      "slug": "litigation-dispute-resolution",
+      "beforeHeading": 2,
+      "key": "LIT_B1"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "litigation-dispute-resolution",
+      "beforeHeading": 11,
+      "key": "LIT_B2"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "contracts-legal-document-drafting",
+      "beforeHeading": 2,
+      "key": "CON_B1"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "contracts-legal-document-drafting",
+      "beforeHeading": 11,
+      "key": "CON_B2"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "company-formation-corporate-services",
+      "beforeHeading": 2,
+      "key": "COM_B1"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "company-formation-corporate-services",
+      "beforeHeading": 11,
+      "key": "COM_B2"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "personal-criminal-legal-services",
+      "beforeHeading": 2,
+      "key": "PER_B1"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "personal-criminal-legal-services",
+      "beforeHeading": 7,
+      "key": "PER_B2"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "private-notary-attestation-services",
+      "beforeHeading": 2,
+      "key": "NOT_B1"
+    },
+    {
+      "table": "practice_areas",
+      "slug": "private-notary-attestation-services",
+      "beforeHeading": 7,
+      "key": "NOT_B2"
+    },
+    {
+      "table": "pages",
+      "slug": "the-client-advantage",
+      "beforeHeading": 1,
+      "key": "CLI"
+    },
+    {
+      "table": "pages",
+      "slug": "the-integrated-service-model",
+      "beforeHeading": 1,
+      "key": "INT"
+    },
+    {
+      "table": "pages",
+      "slug": "skp-business-federation",
+      "beforeHeading": 1,
+      "key": "SKP"
+    },
+    {
+      "table": "pages",
+      "slug": "our-federation-partners",
+      "beforeHeading": 1,
+      "key": "PAR"
+    },
+    {
+      "table": "case_studies",
+      "slug": "case-study-family-business",
+      "beforeHeading": 1,
+      "key": "FAM"
+    },
+    {
+      "table": "case_studies",
+      "slug": "case-study-foreign-judgment",
+      "beforeHeading": 1,
+      "key": "FOR"
+    }
+  ],
+  "homepageSectionOrder": {
+    "order": [
+      "HP1",
+      "BG",
+      "BC",
+      "BN",
+      "BD",
+      "HP2"
+    ],
+    "_why": "The homepage gives its photos to its six longest text sections, in page order: intro, Legal Challenges, A Legal Consultancy, Build Your Business, Non-Conflict Policy, Visit Us. This order keeps the four original photos on their original sections."
+  }
+}
